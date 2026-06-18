@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRC COMMAND × CASHEW // TRANSMISSION 001</title>
+<meta property="og:title" content="FRC COMMAND × CASHEW // OPERATION SOUND FORCE">
+<meta property="og:description" content="Broadcast the robots like the sport they already are. A new sports network for the robot generation — and the sound is yours.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FRC COMMAND × CASHEW // OPERATION SOUND FORCE">
+<meta name="twitter:description" content="A new sports network for the robot generation. The sound is yours.">
+<meta name="twitter:image" content="og.png">
+<meta name="theme-color" content="#05070A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#05070A; --void2:#080B10; --grid:#1B2730; --grid2:#11181f;
+  --cyan:#00E0DA; --green:#33F08A; --amber:#FFB627; --signal:#EAF6F4;
+  --mute:#5d6b73; --mute2:#3a464d;
+  --red:#ED1C24; --blue:#0066B3;
+  --fungrey:#9A9A9A;
+  --disp:'Space Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--void); color:var(--signal); font-family:var(--disp);
+  font-weight:400; line-height:1.5; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);
+  background-size:46px 46px; background-position:center top;
+}
+::selection{background:var(--amber);color:#000}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--cyan)}
+
+/* BOOT */
+#boot{position:fixed;inset:0;z-index:999;background:var(--void);display:flex;align-items:center;justify-content:center;
+  transition:opacity .6s ease;cursor:pointer}
+#boot.done{opacity:0;pointer-events:none}
+.boot-inner{font-family:var(--mono);font-size:13px;letter-spacing:.06em;width:min(440px,86vw)}
+.boot-line{color:var(--mute);opacity:0;transition:opacity .25s;display:flex;justify-content:space-between;margin:5px 0}
+.boot-line.on{opacity:1}
+.boot-line .ok{color:var(--green)} .boot-line .lk{color:var(--amber)}
+.boot-cursor{color:var(--cyan);animation:blink 1s steps(1) infinite}
+.boot-skip{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-family:var(--mono);
+  font-size:10px;letter-spacing:.2em;color:var(--mute2)}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(5,7,10,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--grid)}
+.topbar .row{display:flex;align-items:center;gap:14px;height:42px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--mute)}
+.topbar b{color:var(--signal);font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);display:inline-block;animation:blink 2.6s infinite}
+@keyframes blink{0%,92%{opacity:1}96%{opacity:.25}100%{opacity:1}}
+.topbar .sp{margin-left:auto}
+.tb-hide{color:var(--mute2)}
+@media(max-width:680px){.tb-hide{display:none}}
+
+section{position:relative;padding:78px 0;border-bottom:1px solid var(--grid)}
+.sec-id{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--mute);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.sec-id::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--grid),transparent)}
+.sec-id .n{color:var(--amber)}
+h2{font-family:var(--disp);font-weight:600;font-size:clamp(26px,4.4vw,42px);line-height:1.04;letter-spacing:-.02em;margin-bottom:14px}
+.lead{font-size:clamp(15px,1.7vw,18px);color:#b9c6cb;max-width:60ch}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+.hero{padding:0;border-bottom:1px solid var(--grid);position:relative;overflow:hidden}
+.hero-inner{position:relative;z-index:3;padding:52px 0 60px}
+.lockup{font-family:var(--mono);font-size:11px;letter-spacing:.26em;color:var(--fungrey);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:30px}
+.lockup .x{color:var(--amber)}
+.pill{border:1px solid var(--grid);border-radius:20px;padding:4px 11px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mute);background:rgba(255,255,255,.015)}
+.pill.live{color:var(--green);border-color:rgba(51,240,138,.4)}
+.pill.warn{color:var(--amber);border-color:rgba(255,182,39,.4)}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(34px,7vw,76px);line-height:.96;letter-spacing:-.035em;margin:8px 0 0}
+h1 .hl{color:var(--amber)}
+.hero-sub{font-size:clamp(15px,2vw,21px);color:#c4d0d5;max-width:42ch;margin-top:22px;line-height:1.35}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.linkbtn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;padding:13px 18px;border-radius:7px;border:1px solid var(--cyan);color:var(--cyan);background:rgba(0,224,218,.05);transition:background .2s,transform .2s}
+.linkbtn:hover{background:rgba(0,224,218,.14);transform:translateY(-1px)}
+.linkbtn .pl{font-size:8.5px;color:var(--mute);letter-spacing:.1em}
+.linkbtn.video{border-color:var(--amber);color:var(--amber);background:rgba(255,182,39,.05)}
+.linkbtn.video:hover{background:rgba(255,182,39,.14)}
+
+.field-stage{position:relative;margin-top:42px;border:1px solid var(--grid);border-radius:8px;background:radial-gradient(120% 140% at 60% 10%,#0a1018 0%,#05070a 70%);overflow:hidden}
+.field-stage svg{display:block;width:100%;height:auto;position:relative;z-index:2}
+.dust{position:absolute;inset:0;z-index:1;width:100%;height:100%}
+.fc-corner{position:absolute;width:16px;height:16px;border:2px solid var(--cyan);opacity:.7;z-index:3}
+.fc-corner.tl{top:10px;left:10px;border-right:0;border-bottom:0}
+.fc-corner.tr{top:10px;right:10px;border-left:0;border-bottom:0}
+.fc-corner.bl{bottom:10px;left:10px;border-right:0;border-top:0}
+.fc-corner.br{bottom:10px;right:10px;border-left:0;border-top:0}
+.fc-cap{position:absolute;bottom:12px;left:16px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--mute);z-index:3}
+.fc-cap2{position:absolute;bottom:12px;right:16px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--amber);z-index:3}
+.scanline{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(0,224,218,.55),transparent);top:0;animation:scan 6s linear infinite;z-index:4;pointer-events:none}
+@keyframes scan{0%{top:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
+
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--grid);border:1px solid var(--grid);border-radius:8px;overflow:hidden;margin-top:30px}
+.tcell{background:var(--void2);padding:18px 16px}
+.tcell .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.tcell .v{font-family:var(--disp);font-weight:600;font-size:clamp(22px,3.4vw,34px);line-height:1;margin-top:8px;letter-spacing:-.02em}
+.tcell .u{font-family:var(--mono);font-size:10px;color:var(--cyan);margin-top:7px;letter-spacing:.08em}
+@media(max-width:760px){.tgrid{grid-template-columns:repeat(2,1fr)}}
+
+.dossier{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--grid);border:1px solid var(--grid);border-radius:8px;overflow:hidden;margin-top:28px}
+.dcard{background:var(--void2);padding:24px 22px}
+.dcard .tag{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--amber);text-transform:uppercase}
+.dcard h3{font-family:var(--disp);font-weight:600;font-size:19px;margin:10px 0 8px;letter-spacing:-.01em}
+.dcard p{font-size:14px;color:#aab7bd;line-height:1.55}
+@media(max-width:760px){.dossier{grid-template-columns:1fr}}
+
+.audio-shell{border:1px solid var(--grid);border-radius:10px;background:var(--void2);margin-top:30px;overflow:hidden}
+.audio-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;padding:18px 22px;border-bottom:1px solid var(--grid);background:rgba(0,224,218,.03)}
+.audio-head .title{font-family:var(--disp);font-weight:600;font-size:22px;letter-spacing:-.01em}
+.audio-head .sub{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:.12em}
+.audio-head .stat{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--green)}
+.viz{padding:20px 22px;border-bottom:1px solid var(--grid)}
+.viz-lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between}
+canvas{display:block;width:100%;border-radius:4px}
+.specrow{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--grid)}
+@media(max-width:680px){.specrow{grid-template-columns:1fr}}
+.specrow .viz{border-bottom:0}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--grid)}
+.mcell{background:var(--void2);padding:16px 18px}
+.mcell .k{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+.mcell .v{font-family:var(--disp);font-weight:600;font-size:25px;line-height:1;margin-top:7px}
+.mcell .note{font-family:var(--mono);font-size:9.5px;color:var(--green);margin-top:6px;line-height:1.35}
+.mcell.amberv .v{color:var(--amber)} .mcell.amberv .note{color:var(--amber)}
+@media(max-width:680px){.mgrid{grid-template-columns:repeat(2,1fr)}}
+.verdict{padding:20px 22px;display:flex;flex-wrap:wrap;gap:10px}
+.vchip{font-family:var(--mono);font-size:11px;letter-spacing:.08em;border:1px solid rgba(51,240,138,.35);color:var(--green);border-radius:5px;padding:7px 11px;background:rgba(51,240,138,.04)}
+.vchip.prog{border-color:rgba(255,182,39,.4);color:var(--amber);background:rgba(255,182,39,.04)}
+
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--grid);border:1px solid var(--grid);border-radius:8px;overflow:hidden;margin-top:28px}
+.slot{background:var(--void2);padding:16px 16px;position:relative}
+.slot .num{font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.1em}
+.slot .nm{font-family:var(--disp);font-weight:500;font-size:15px;margin-top:5px}
+.slot .ds{font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:4px;line-height:1.4}
+.slot.primary{background:linear-gradient(180deg,rgba(255,182,39,.09),var(--void2))}
+.slot.primary .nm,.slot.primary .num{color:var(--amber)}
+.slot.primary::before{content:"PRIMARY";position:absolute;top:14px;right:14px;font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:#000;background:var(--amber);padding:2px 6px;border-radius:3px}
+@media(max-width:760px){.slots{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.slots{grid-template-columns:1fr}}
+
+.runs{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.run{border:1px solid var(--grid);border-radius:7px;padding:14px 16px;background:var(--void2);flex:1;min-width:180px}
+.run .h{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase}
+.run .b{font-size:13.5px;color:#aab7bd;margin-top:7px;line-height:1.45}
+
+.deal{border:1px solid var(--amber);border-radius:10px;background:rgba(255,182,39,.04);padding:26px 24px;margin-top:28px}
+.deal h3{font-family:var(--disp);font-weight:600;font-size:20px;margin-bottom:6px}
+.deal .honest{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.04em;margin-bottom:18px}
+.gets{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 26px;margin-top:6px}
+.get{display:flex;gap:11px;align-items:flex-start}
+.get .ic{color:var(--green);font-family:var(--mono);font-weight:700;margin-top:1px}
+.get .t{font-size:14px;color:#cdd8dc;line-height:1.45}
+.get .t b{color:var(--signal);font-weight:600}
+.door{margin-top:20px;padding-top:18px;border-top:1px solid var(--grid);font-size:13.5px;color:#aab7bd;line-height:1.6}
+.door b{color:var(--signal)}
+@media(max-width:620px){.gets{grid-template-columns:1fr}}
+
+.tl{margin-top:30px;position:relative}
+.tl-line{position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--grid)}
+.tlrow{position:relative;padding:0 0 26px 40px}
+.tlrow:last-child{padding-bottom:0}
+.tldot{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;border:2px solid var(--cyan);background:var(--void)}
+.tlrow.now .tldot{border-color:var(--green);background:var(--green);box-shadow:0 0 12px var(--green)}
+.tlrow.go .tldot{border-color:var(--amber);background:var(--void)}
+.tlrow .when{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--cyan)}
+.tlrow.now .when{color:var(--green)} .tlrow.go .when{color:var(--amber)}
+.tlrow .what{font-family:var(--disp);font-weight:500;font-size:16px;margin-top:3px}
+.tlrow .det{font-size:13px;color:#9aa7ad;margin-top:3px}
+
+.cta{text-align:center;padding:92px 0}
+.cta h2{font-size:clamp(28px,5vw,48px)}
+.cta .acquire{display:inline-flex;align-items:center;gap:12px;margin-top:26px;font-family:var(--mono);font-size:14px;letter-spacing:.14em;color:#000;background:var(--amber);padding:16px 26px;border-radius:7px;font-weight:700;box-shadow:0 0 0 1px rgba(255,182,39,.4),0 0 28px rgba(255,182,39,.25)}
+.cta .acquire .rt{font-size:11px}
+.cta .links{justify-content:center;margin-top:22px}
+.cta .ways{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:22px;letter-spacing:.06em}
+.cta .ways b{color:var(--cyan)}
+
+footer{padding:34px 0 60px;font-family:var(--mono);font-size:10.5px;color:var(--mute2);letter-spacing:.1em;line-height:1.9}
+footer .br{color:var(--fungrey);font-size:11px;letter-spacing:.2em;margin-bottom:14px}
+footer .dis{max-width:70ch;color:var(--mute2);font-size:10px;line-height:1.7}
+
+.player{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--grid);background:rgba(0,224,218,.025)}
+.player button{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:#000;background:var(--cyan);border:0;border-radius:6px;padding:10px 16px;cursor:pointer;font-weight:700;white-space:nowrap}
+.player button:hover{background:#33f0ea}
+.player .ptime{font-size:11px;color:var(--mute);letter-spacing:.08em;white-space:nowrap}
+.player .pbar{flex:1;height:6px;background:var(--grid);border-radius:3px;overflow:hidden;cursor:pointer;min-width:70px}
+.player #pfill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--amber))}
+.player .phint{font-size:9.5px;color:var(--mute2);letter-spacing:.14em;white-space:nowrap}
+@media(max-width:680px){.player .phint{display:none}}
+.ytframe{position:relative;margin-top:26px;border:1px solid var(--grid);border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.ytframe iframe{position:absolute;inset:0;width:100%;height:100%}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  #boot{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="boot"><div class="boot-inner">
+  <div class="boot-line"><span class="t">&gt; boot frc_command.sys</span><span class="ok">OK</span></div>
+  <div class="boot-line"><span class="t">&gt; load alliance[RED, BLUE]</span><span class="ok">OK</span></div>
+  <div class="boot-line"><span class="t">&gt; analyze in_the_attic.wav</span><span class="ok">OK</span></div>
+  <div class="boot-line"><span class="t">&gt; render iso_field 2.5D</span><span class="ok">OK</span></div>
+  <div class="boot-line"><span class="t">&gt; lock target: SOUND FORCE</span><span class="lk">● LOCK</span></div>
+  <div class="boot-skip">[ CLICK TO SKIP ]</div>
+</div></div>
+
+<div class="topbar"><div class="wrap"><div class="row">
+  <span class="dot"></span><b>SYSTEM ONLINE</b>
+  <span class="tb-hide">◆ ISO 2.5D</span>
+  <span class="tb-hide">OPERATION // SOUND FORCE</span>
+  <span class="sp mono" id="clk">--:--:--</span>
+</div></div></div>
+
+<header class="hero"><div class="wrap"><div class="hero-inner">
+  <div class="lockup">
+    HAYTERWAVE MEDIA LLC <span class="x">×</span> CASHEW
+    <span class="pill">TRANSMISSION 001</span>
+    <span class="pill warn">◆ TARGET LOCK</span>
+  </div>
+  <div class="eyebrow">FRC // COMMAND · A NEW SPORTS NETWORK FOR THE ROBOT GENERATION</div>
+  <h1>BROADCAST THE ROBOTS<br>LIKE THE SPORT<br>THEY <span class="hl">ALREADY ARE.</span></h1>
+  <p class="hero-sub">Biggest robotics sport on earth. 85,000 high schoolers at the age music taste locks in for life. We give it a broadcast and a sound. That sound becomes theirs. This is happening. The only question is whose name is on it.</p>
+  <div class="hero-meta">
+    <span class="pill live">● HAYTERWAVE · BUILDS THE NETWORK</span>
+    <span class="pill live">● SHIPS WITH A PARTNER OR WITHOUT ONE</span>
+    <span class="pill warn">◆ FUN · PRESENTER TALKS · OPTIONAL ACCELERANT</span>
+  </div>
+  <div class="links">
+    <a class="linkbtn" href="https://frc.hayterwave.com" target="_blank" rel="noopener">▶ LIVE FIELD DEMO <span class="pl">[ DROP LINK ]</span></a>
+    <a class="linkbtn video" href="https://youtu.be/_fgsurn0pW8" target="_blank" rel="noopener">▶ NEW MUSIC VIDEO <span class="pl">[ DROP LINK ]</span></a>
+  </div>
+
+  <div class="field-stage">
+    <canvas class="dust" id="dust"></canvas>
+    <div class="scanline"></div>
+    <span class="fc-corner tl"></span><span class="fc-corner tr"></span>
+    <span class="fc-corner bl"></span><span class="fc-corner br"></span>
+    <svg viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Isometric tactical field with a target lock on the sound layer">
+      <defs>
+        <linearGradient id="blueT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d7fd6"/><stop offset="1" stop-color="#0b3f6e"/></linearGradient>
+        <linearGradient id="redT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ed1c24"/><stop offset="1" stop-color="#7c0f14"/></linearGradient>
+        <radialGradient id="lockGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFB627" stop-opacity=".55"/><stop offset="1" stop-color="#FFB627" stop-opacity="0"/></radialGradient>
+        <radialGradient id="floorGlow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#0a2540" stop-opacity=".9"/><stop offset="1" stop-color="#05070a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <polygon points="120,250 560,90 980,250 540,430" fill="url(#floorGlow)" stroke="#15303f" stroke-width="1"/>
+      <g stroke="#143041" stroke-width="1" opacity=".55">
+        <line x1="230" y1="210" x2="650" y2="370"/><line x1="340" y1="170" x2="760" y2="330"/>
+        <line x1="450" y1="130" x2="870" y2="290"/><line x1="300" y1="290" x2="720" y2="130"/><line x1="410" y1="330" x2="830" y2="170"/>
+      </g>
+      <polygon points="120,250 560,90 980,250 540,430" fill="none" stroke="#FF5A1F" stroke-width="2" opacity=".8"/>
+      <g>
+        <polygon points="430,205 470,188 470,150 430,167" fill="#0b3f6e"/><polygon points="470,188 510,205 510,167 470,150" fill="url(#blueT)"/><polygon points="430,167 470,150 510,167 470,184" fill="#2a8fe0"/>
+        <polygon points="498,222 530,209 530,176 498,189" fill="#0b3f6e"/><polygon points="530,209 562,222 562,189 530,176" fill="url(#blueT)"/><polygon points="498,189 530,176 562,189 530,202" fill="#2a8fe0"/>
+      </g>
+      <g>
+        <polygon points="690,250 728,233 728,196 690,213" fill="#7c0f14"/><polygon points="728,233 766,250 766,213 728,196" fill="url(#redT)"/><polygon points="690,213 728,196 766,213 728,230" fill="#ff4148"/>
+      </g>
+      <g fill="#33F08A">
+        <ellipse cx="360" cy="300" rx="10" ry="5"/><rect x="350" y="288" width="20" height="12" rx="2"/><ellipse cx="360" cy="288" rx="10" ry="5" fill="#7dffbf"/>
+        <ellipse cx="600" cy="330" rx="10" ry="5"/><rect x="590" y="318" width="20" height="12" rx="2"/><ellipse cx="600" cy="318" rx="10" ry="5" fill="#7dffbf"/>
+        <ellipse cx="500" cy="355" rx="10" ry="5"/><rect x="490" y="343" width="20" height="12" rx="2"/><ellipse cx="500" cy="343" rx="10" ry="5" fill="#7dffbf"/>
+      </g>
+      <path d="M300,250 C430,150 600,150 690,235" fill="none" stroke="#FFD23F" stroke-width="3" stroke-linecap="round"/>
+      <polygon points="690,235 676,222 686,246" fill="#FFD23F"/>
+      <path d="M540,330 C640,300 720,300 800,320" fill="none" stroke="#00E0DA" stroke-width="2" stroke-dasharray="6 6" opacity=".8"/>
+      <circle cx="600" cy="248" r="70" fill="url(#lockGlow)"/>
+      <g stroke="#FFB627" stroke-width="2" fill="none">
+        <circle cx="600" cy="248" r="34" stroke-dasharray="10 8"><animateTransform attributeName="transform" type="rotate" from="0 600 248" to="360 600 248" dur="14s" repeatCount="indefinite"/></circle>
+        <path d="M600,200 v14 M600,282 v14 M552,248 h14 M634,248 h14"/>
+      </g>
+      <circle cx="600" cy="248" r="6" fill="#FFB627"/>
+      <g font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">
+        <g><rect x="246" y="232" width="58" height="22" rx="5" fill="#0a0d11" stroke="#1B2730"/><rect x="246" y="232" width="4" height="22" fill="#0066B3"/><text x="262" y="247" fill="#EAF6F4">1023</text></g>
+        <g><rect x="455" y="142" width="44" height="22" rx="5" fill="#0a0d11" stroke="#1B2730"/><rect x="455" y="142" width="4" height="22" fill="#FFD23F"/><text x="467" y="157" fill="#EAF6F4">33</text></g>
+        <g><rect x="790" y="300" width="58" height="22" rx="5" fill="#0a0d11" stroke="#1B2730"/><rect x="790" y="300" width="4" height="22" fill="#0066B3"/><text x="806" y="315" fill="#EAF6F4">254</text></g>
+      </g>
+      <g font-family="JetBrains Mono, monospace">
+        <rect x="544" y="312" width="200" height="24" rx="4" fill="#0a0d11" stroke="#FFB627" stroke-opacity=".5"/>
+        <text x="554" y="328" font-size="11" fill="#FFB627" letter-spacing="1.5">● LOCK · SOUND LAYER · eta --</text>
+      </g>
+      <g font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2" fill="#9fb0b7">
+        <text x="430" y="120">BLUE REEF</text><text x="700" y="180">BARGE</text>
+        <text x="150" y="240" fill="#3a8fd6">BLUE</text><text x="900" y="250" fill="#ff5b62">RED</text>
+      </g>
+    </svg>
+    <div class="fc-cap">frc.hayterwave.com</div>
+    <div class="fc-cap2">FRC COMMAND · OPERATION SOUND FORCE</div>
+  </div>
+</div></div></header>
+
+<section><div class="wrap reveal">
+  <div class="sec-id"><span class="n">01</span> // THE OPPORTUNITY</div>
+  <h2>FRC is already a sport.<br>Nobody scores it like one.</h2>
+  <p class="lead">Red vs blue. A clock. A bracket. A stadium championship. No broadcast. No sound. FRC COMMAND is the command center. The audience is already there.</p>
+  <div class="tgrid">
+    <div class="tcell"><div class="k">Active teams · 2026</div><div class="v">3,791</div><div class="u">REBUILT season</div></div>
+    <div class="tcell"><div class="k">Countries</div><div class="v">30+</div><div class="u">global</div></div>
+    <div class="tcell"><div class="k">Students / mentors</div><div class="v">85k<span style="font-size:.5em;color:var(--mute)">/27k</span></div><div class="u">+ families, alumni</div></div>
+    <div class="tcell"><div class="k">Championship</div><div class="v">600</div><div class="u">~1,200 matches/yr</div></div>
+  </div>
+  <p class="lead" style="margin-top:22px">Every team makes content. The whole ecosystem shares it. Put a sound on that and it travels. Every season.</p>
+</div></section>
+
+<section><div class="wrap reveal">
+  <div class="sec-id"><span class="n">02</span> // THE REAL PLAY · A CULTURAL SHIFT</div>
+  <h2>We're not just scoring matches.<br>We're setting a generation's taste.</h2>
+  <p class="lead">Here's the part nobody else is looking at. 85,000 high schoolers live inside this sport, at the exact age your music taste gets wired for life. Every week they pin their biggest adrenaline moments, the reveal, the win, the walkout, to one sound.</p>
+  <p class="lead" style="margin-top:18px">Make that sound tech house and it stops being a placement. It's an entry point. You make tech house the genre a whole generation grows up on. The thing they chase in clubs at 21 because it sounded like winning at 16.</p>
+  <p class="lead" style="margin-top:18px">And the mentors and coaches in the stands vibe with it too. Because it all just slaps. That's the bet: it converts the kids and never loses the room.</p>
+  <div class="runs">
+    <div class="run"><div class="h">THE CAPTIVE AGE</div><div class="b">13 to 18. When taste imprints and stays imprinted.</div></div>
+    <div class="run"><div class="h">TIED TO THE HYPE</div><div class="b">Reveals, wins, the walkout. Their loudest memories.</div></div>
+    <div class="run"><div class="h">THE WHOLE ROOM</div><div class="b">Kids convert. Mentors and coaches nod along. It all slaps.</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <div class="sec-id"><span class="n">03</span> // OPERATOR DOSSIER</div>
+  <h2>Plug into something already moving.</h2>
+  <p class="lead">Not a fan asking for free beats. A producer who builds the platform too. And ships.</p>
+  <div class="dossier">
+    <div class="dcard"><div class="tag">THE SYSTEM</div><h3>The engine is real</h3><p>The field above is the actual Hayterwave render engine. First 3D build, one day. Telestration, target-lock, live score, already running. The look in this doc is the product.</p></div>
+    <div class="dcard"><div class="tag">THE SOUND</div><h3>I produce club-spec tech house</h3><p>Same hands made "In The Attic." Mastered to real club loudness. Built on your notes. Notes in, finished masters out.</p></div>
+    <div class="dcard"><div class="tag">SHIPPING</div><h3>Products, not talk</h3><p>Launching a VST instrument with an upcoming Amsterdam grooves pack. I live in your world. Not learning it on your dime.</p></div>
+    <div class="dcard"><div class="tag">THE BRAND</div><h3>A full identity exists</h3><p>Locked palette, voice, HUD, brandbook at frc.hayterwave.com. Your sound drops into a designed system. Not a blank page.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <div class="sec-id"><span class="n">03B</span> // EXHIBIT · THE ENGINE IS LIVE</div>
+  <h2>Not a mockup. A running build.<br>Touch it yourself.</h2>
+  <p class="lead">The iso field up top isn't a graphic — it's this. The actual Hayterwave FRC COMMAND render engine, live in your browser right now: telestration, target-lock, alliance scoring. First 3D build, already shipped.</p>
+  <div class="ytframe">
+    <iframe src="https://frc.hayterwave.com/field" title="FRC COMMAND — live field engine" loading="lazy"></iframe>
+  </div>
+  <div class="links" style="margin-top:18px">
+    <a class="linkbtn" href="https://frc.hayterwave.com/field" target="_blank" rel="noopener">▶ OPEN FULL ENGINE <span class="pl">[ frc.hayterwave.com/field ]</span></a>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <div class="sec-id"><span class="n">04</span> // EXHIBIT A · THE SOUND MADE VISIBLE</div>
+  <h2>"In The Attic." Club master.<br>Built on your notes.</h2>
+  <p class="lead">Referenced off FISHER's "Take It Off." Sketched in 6 hours. Taken back to the lab on your feedback. Here's the master, measured. The numbers are the argument.</p>
+  <div class="audio-shell">
+    <div class="audio-head">
+      <div><div class="title">IN THE ATTIC <span style="color:var(--mute);font-weight:400;font-size:14px">/ INSTRUMENTAL · CLUB MASTER</span></div>
+      <div class="sub">HAYTERWAVE · 48kHz · 24-bit · 3:16 · 128 BPM · A PHRYGIAN</div></div>
+      <div class="stat" id="anstat">● LIVE · PRESS PLAY</div>
+    </div>
+    <div class="player">
+      <button id="playbtn" type="button" aria-label="play / pause">▶ PLAY</button>
+      <div class="ptime"><span id="pcur">0:00</span> / <span id="pdur">3:16</span></div>
+      <div class="pbar" id="pbar"><div id="pfill"></div></div>
+      <span class="phint">REAL CLUB MASTER · LIVE FFT</span>
+      <audio id="trk" src="in_the_attic_instrumental.mp3" preload="metadata" crossorigin="anonymous"></audio>
+    </div>
+    <div class="viz">
+      <div class="viz-lab"><span>WAVEFORM // FULL TRACK ENVELOPE</span><span>peak -0.3 dBFS</span></div>
+      <canvas id="wave" height="90"></canvas>
+    </div>
+    <div class="specrow">
+      <div class="viz"><div class="viz-lab"><span>FFT // SPECTRAL BALANCE</span><span style="color:var(--cyan)">live</span></div><canvas id="spec" height="120"></canvas></div>
+      <div class="viz"><div class="viz-lab"><span>ENERGY // BY BAND</span><span>77% &lt; 150Hz</span></div><canvas id="bands" height="120"></canvas></div>
+    </div>
+    <div class="mgrid">
+      <div class="mcell"><div class="k">Loudness</div><div class="v">-7.1<span style="font-size:.5em;color:var(--mute)"> LUFS</span></div><div class="note">full club level. louder than most label masters</div></div>
+      <div class="mcell"><div class="k">True peak</div><div class="v">-0.3<span style="font-size:.5em;color:var(--mute)"> dBFS</span></div><div class="note">slammed to the ceiling. zero clipping</div></div>
+      <div class="mcell"><div class="k">Dynamics</div><div class="v">8.2<span style="font-size:.5em;color:var(--mute)"> dB</span></div><div class="note">crest. loud AND it still punches</div></div>
+      <div class="mcell"><div class="k">Mono safe</div><div class="v">0.95</div><div class="note">L/R corr. bass holds on any club sub</div></div>
+      <div class="mcell amberv"><div class="k">Tempo · key</div><div class="v">128<span style="font-size:.45em;color:var(--mute)"> BPM</span></div><div class="note">DJ-mixable. in the "Take It Off" pocket</div></div>
+      <div class="mcell"><div class="k">Low-end</div><div class="v">77<span style="font-size:.5em;color:var(--mute)">%</span></div><div class="note">energy under 150Hz. the groove lives on the floor</div></div>
+    </div>
+    <div class="verdict">
+      <span class="vchip">✓ CLUB-LOUD, NOT BRICKWALLED</span>
+      <span class="vchip">✓ PHASE-SAFE ON A BIG RIG</span>
+      <span class="vchip">✓ BASS-FORWARD GROOVE</span>
+      <span class="vchip">✓ STANDS ON ITS OWN</span>
+      <span class="vchip prog">◆ VOCAL: CLUB-LYRIC PASS IN PROGRESS</span>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:18px">The low-end you weren't hearing is now the spine. Vocal gets a club-lyric rewrite next. Notes in, masters out.</p>
+</div></section>
+
+<section><div class="wrap reveal">
+  <div class="sec-id"><span class="n">04B</span> // EXHIBIT B · THE SOUND ON SCREEN</div>
+  <h2>"In The Attic," cut to a custom engine.</h2>
+  <p class="lead">Beat-reactive 3D cashew drops, an orbiting isometric bassline roll, the multiband-limited club master — all rendered in-house. This is the visual and sonic language the FRC COMMAND sound layer plugs straight into.</p>
+  <div class="ytframe">
+    <iframe src="https://www.youtube-nocookie.com/embed/_fgsurn0pW8?rel=0&amp;modestbranding=1" title="In The Attic — music video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="links" style="margin-top:18px">
+    <a class="linkbtn video" href="https://youtu.be/_fgsurn0pW8" target="_blank" rel="noopener">▶ WATCH ON YOUTUBE <span class="pl">[ _fgsurn0pW8 ]</span></a>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <div class="sec-id"><span class="n">05</span> // SIGNAL CHAIN</div>
+  <h2>One sound. The whole broadcast.</h2>
+  <p class="lead">The system has a sound-shaped hole built into it. Start at the heartbeat. Build out.</p>
+  <div class="slots">
+    <div class="slot primary"><div class="num">01</div><div class="nm">Hype track</div><div class="ds">the heartbeat. intros, montages, slams</div></div>
+    <div class="slot"><div class="num">02</div><div class="nm">Main theme</div><div class="ds">the channel's ID</div></div>
+    <div class="slot"><div class="num">03</div><div class="nm">Countdown</div><div class="ds">pre-match build</div></div>
+    <div class="slot"><div class="num">04</div><div class="nm">Reveal slam</div><div class="ds">the drop on walkout</div></div>
+    <div class="slot"><div class="num">05</div><div class="nm">Match preview</div><div class="ds">tale-of-the-tape bed</div></div>
+    <div class="slot"><div class="num">06</div><div class="nm">Telestration</div><div class="ds">tactical breakdown loop</div></div>
+    <div class="slot"><div class="num">07</div><div class="nm">Top plays</div><div class="ds">slow-mo, drop-sting on beat</div></div>
+    <div class="slot"><div class="num">08</div><div class="nm">Power ranking</div><div class="ds">leaderboard energy</div></div>
+    <div class="slot"><div class="num">09</div><div class="nm">Segment cards</div><div class="ds">transition stings</div></div>
+    <div class="slot"><div class="num">10</div><div class="nm">Sponsor bumpers</div><div class="ds">short branded tags</div></div>
+    <div class="slot"><div class="num">11</div><div class="nm">Outro</div><div class="ds">sign-off bed</div></div>
+    <div class="slot"><div class="num">12</div><div class="nm">Short loops</div><div class="ds">clip templates for socials</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <div class="sec-id"><span class="n">06</span> // DISTRIBUTION</div>
+  <h2>Real reach. Named honestly.</h2>
+  <p class="lead">You'll know exactly where the sound lives. No vague promises.</p>
+  <div class="runs">
+    <div class="run"><div class="h">▸ YouTube</div><div class="b">Monetized broadcast + reveal content. The home base.</div></div>
+    <div class="run"><div class="h">▸ Live / Twitch</div><div class="b">Event streams and the command deck.</div></div>
+    <div class="run"><div class="h">▸ In the system</div><div class="b">Wired into the FRC COMMAND engine.</div></div>
+    <div class="run"><div class="h">▸ Short-form</div><div class="b">Clip templates to Reels, TikTok, Shorts.</div></div>
+  </div>
+  <p class="lead" style="margin-top:22px">FUN Robotics Network as presenter would pour gas on all of it. <b style="color:var(--amber)">Those talks are live, not signed.</b> Doesn't change the plan. This ships with a partner or without one. The ecosystem itself, 3,791 teams sharing organically, is the floor, and the build does not wait on anyone.</p>
+</div></section>
+
+<section><div class="wrap reveal">
+  <div class="sec-id"><span class="n">07</span> // TERMS</div>
+  <h2>The deal. No spin.</h2>
+  <div class="deal">
+    <h3>Credit and exposure. Not a paid placement.</h3>
+    <div class="honest">◆ Pre-revenue project. Straight with you, not overpromising.</div>
+    <div class="gets">
+      <div class="get"><span class="ic">+</span><span class="t"><b>Credited as the sound of FRC COMMAND.</b> On-screen, every description.</span></div>
+      <div class="get"><span class="ic">+</span><span class="t"><b>Links everywhere it runs.</b> Your streaming and socials, wherever it plays.</span></div>
+      <div class="get"><span class="ic">+</span><span class="t"><b>First claim on the whole audio identity</b> as the system grows.</span></div>
+      <div class="get"><span class="ic">+</span><span class="t"><b>A real co-sign loop.</b> Two producers building. Not a one-off.</span></div>
+    </div>
+    <div class="door">
+      <b>Door's open.</b> Want a license fee or your own terms instead? Say the word. No pressure either way.<br>
+      <b>Content ID:</b> if your catalog's registered, just whitelist the channel and placements clear automatically. Easy.
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <div class="sec-id"><span class="n">08</span> // RUNWAY · TILL FEBRUARY</div>
+  <h2>The window is the off-season.</h2>
+  <div class="tl">
+    <div class="tl-line"></div>
+    <div class="tlrow now"><div class="tldot"></div><div class="when">NOW · JUN 2026</div><div class="what">Lock the collab</div><div class="det">Engine live. Brand locked. "In The Attic" mastered. Get you in before the rush.</div></div>
+    <div class="tlrow"><div class="tldot"></div><div class="when">SUMMER → FALL 2026</div><div class="what">Build the sound layer</div><div class="det">Hype track first. Then theme and stings. FUN co-brand talks.</div></div>
+    <div class="tlrow"><div class="tldot"></div><div class="when">JAN 2027</div><div class="what">Season kickoff</div><div class="det">New game drops. Reveal season. Loudest content window of the year.</div></div>
+    <div class="tlrow go"><div class="tldot"></div><div class="when">FEB 2027</div><div class="what">◆ EVENTS · SOUND GOES LIVE</div><div class="det">Your sound, in front of the whole ecosystem.</div></div>
+  </div>
+</div></section>
+
+<section style="border-bottom:0"><div class="wrap reveal">
+  <div class="cta">
+    <div class="eyebrow" style="display:block;margin-bottom:16px">◆ TARGET LOCK · SOUND FORCE</div>
+    <h2>The seat is open.<br>It won't be for long.</h2>
+    <p class="lead" style="margin:14px auto 0;text-align:center">This gets built either way. The one decision on the table is whether the sound of it is yours. Send a couple WAVs that fit the vibe and I drop them straight into the next build. Or reply and we talk terms.</p>
+    <div class="acquire">● CLAIM THE SOUND FORCE <span class="rt">→ SEND WAVS / REPLY</span></div>
+    <div class="links">
+      <a class="linkbtn" href="https://frc.hayterwave.com" target="_blank" rel="noopener">▶ LIVE FIELD DEMO <span class="pl">[ DROP LINK ]</span></a>
+      <a class="linkbtn video" href="https://youtu.be/_fgsurn0pW8" target="_blank" rel="noopener">▶ NEW MUSIC VIDEO <span class="pl">[ DROP LINK ]</span></a>
+    </div>
+    <div class="ways">CHANNELS · <b>cashewmusicofficial@gmail.com</b> · the thread · the DM</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="br">FRC COMMAND · A HAYTERWAVE MEDIA LLC PRODUCTION · FUN ROBOTICS NETWORK PRESENTER TALKS PENDING</div>
+  <div>frc.hayterwave.com · OPERATION SOUND FORCE · TRANSMISSION 001 · 2026</div>
+  <div class="dis" style="margin-top:14px">Honest footnotes. FUN Robotics Network presenter relationship is in talks, not signed. Reach figures describe the addressable FRC ecosystem and the project goal, not guaranteed delivered numbers. Audio metrics measured from the "In The Attic" club master (EBU R128 + DSP). Loudness and key are estimates from the rendered file. Vocal is mid-revision. "Take It Off" / FISHER referenced as a production reference only. Pitch document, not a contract.</div>
+</div></footer>
+
+<script src="analysis.js"></script>
+<script>
+const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* boot */
+(function(){
+  const boot=document.getElementById('boot');
+  if(!boot||RM){if(boot)boot.remove();return;}
+  const lines=[...boot.querySelectorAll('.boot-line')];
+  let i=0;
+  const step=()=>{ if(i<lines.length){lines[i].classList.add('on');i++;setTimeout(step,360);} else {setTimeout(dismiss,520);} };
+  const dismiss=()=>{boot.classList.add('done');setTimeout(()=>boot.remove(),650);};
+  boot.addEventListener('click',dismiss);
+  setTimeout(step,260);
+})();
+
+/* reveal */
+document.querySelectorAll('.reveal').forEach(el=>{
+  new IntersectionObserver((e,o)=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.12}).observe(el);
+});
+function tick(){const d=new Date();document.getElementById('clk').textContent=d.toTimeString().slice(0,8)}
+tick();setInterval(tick,1000);
+
+let WAVE=[0.849,0.86,0.871,0.867,0.883,0.851,0.871,0.871,0.872,0.872,0.871,0.871,0.869,0.87,0.866,0.871,0.86,0.868,0.869,0.87,0.865,0.871,0.872,0.866,0.868,0.869,0.868,0.869,0.867,0.865,0.868,0.858,0.866,0.871,0.872,0.87,0.86,0.844,0.861,0.869,0.867,0.878,0.869,0.829,0.867,0.867,0.861,0.87,0.871,0.863,0.854,0.867,0.869,0.874,0.866,0.85,0.856,0.871,0.861,0.86,0.858,0.869,0.868,0.87,0.87,0.871,0.866,0.87,0.874,0.872,0.871,0.865,0.862,0.868,0.863,0.872,0.87,0.87,0.87,0.867,0.862,0.868,0.87,0.871,0.87,0.87,0.861,0.872,0.871,0.87,0.87,0.872,0.858,0.87,0.871,0.867,0.869,0.871,0.855,0.847,0.852,0.868,0.867,0.87,0.85,0.849,0.867,0.868,0.857,0.871,0.863,0.855,0.862,0.867,0.86,0.864,0.854,0.857,0.862,0.869,0.866,0.861,0.867,0.866,0.867,0.871,0.869,0.872,0.864,0.872,0.865,0.87,0.872,0.869,0.867,0.871,0.864,0.87,0.863,0.865,0.871,0.862,0.867,0.871,0.87,0.865,0.855,0.867,0.865,0.867,0.87,0.873,0.87,0.869,0.868,0.87,0.871,0.856,0.869,0.854];
+let SPEC=[0.543,0.632,0.728,0.875,1.0,0.926,0.825,0.791,0.777,0.884,0.82,0.754,0.749,0.763,0.779,0.727,0.681,0.622,0.593,0.626,0.636,0.565,0.522,0.551,0.503,0.497,0.455,0.442,0.435,0.446,0.44,0.458,0.473,0.443,0.424,0.423,0.439,0.432,0.42,0.405,0.393,0.387,0.37,0.35,0.308,0.21,0.101,0.0];
+let BANDS=[["SUB",30.2],["LOW",31.7],["LO-MID",18.3],["MID",6.3],["HI-MID",4.8],["HIGH",7.0],["AIR",1.7]];
+
+let ANA=null,FREQ=null,PLAYING=false;
+if(window.__ATTIC){WAVE=__ATTIC.WAVE||WAVE;SPEC=__ATTIC.SPEC||SPEC;BANDS=__ATTIC.BANDS||BANDS;}
+function fit(c){const r=c.getBoundingClientRect();const dpr=window.devicePixelRatio||1;
+  c.width=r.width*dpr;c.height=parseInt(c.style.height)*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return [x,r.width,parseInt(c.style.height)];}
+
+let WCTX,WW,WH,SCTX,SW,SH,specCur=SPEC.slice();
+function setup(){
+  const wc=document.getElementById('wave');wc.style.height='90px';[WCTX,WW,WH]=fit(wc);
+  const sc=document.getElementById('spec');sc.style.height='120px';[SCTX,SW,SH]=fit(sc);
+  drawBands();
+}
+function drawWave(ph){const x=WCTX,w=WW,h=WH,mid=h/2,n=WAVE.length,bw=w/n;
+  x.clearRect(0,0,w,h);const px=ph*w;
+  for(let i=0;i<n;i++){const a=WAVE[i]*(h*0.46);const xx=i*bw;const passed=xx<px;
+    if(passed){x.fillStyle='#00E0DA';x.globalAlpha=1;}else{x.fillStyle='#0c5b60';x.globalAlpha=.85;}
+    x.fillRect(xx,mid-a,Math.max(bw-1,1),a*2);}
+  x.globalAlpha=1;x.fillStyle='rgba(255,182,39,.9)';x.fillRect(px-1,0,2,h);
+  x.fillStyle='#FFB627';x.beginPath();x.arc(px,mid,3,0,7);x.fill();}
+function drawSpec(){const x=SCTX,w=SW,h=SH,n=SPEC.length,bw=w/n;
+  x.clearRect(0,0,w,h);
+  let live=null;if(ANA&&PLAYING){ANA.getByteFrequencyData(FREQ);live=FREQ;}
+  for(let i=0;i<n;i++){let tgt;
+    if(live){const idx=Math.min(FREQ.length-1,Math.floor(Math.pow(i/n,1.55)*FREQ.length));tgt=Math.min(1.02,(live[idx]/255)*1.25);}
+    else tgt=SPEC[i];
+    specCur[i]+=(tgt-specCur[i])*(live?0.4:0.12)+(live?0:(Math.random()-0.5)*0.03);
+    let v=Math.max(0,Math.min(1.02,specCur[i]));const a=v*(h*0.9);const xx=i*bw;
+    x.fillStyle=i<10?'#33F08A':(i>40?'#3a464d':'#00E0DA');x.globalAlpha=.9;x.fillRect(xx,h-a,Math.max(bw-1.4,1),a);}
+  x.globalAlpha=1;}
+function drawBands(){const c=document.getElementById('bands');c.style.height='120px';const [x,w,h]=fit(c);
+  const n=BANDS.length,gap=8,bw=(w-gap*(n-1))/n,max=Math.max(...BANDS.map(b=>b[1]));x.font='9px JetBrains Mono, monospace';
+  for(let i=0;i<n;i++){const v=BANDS[i][1];const a=(v/max)*(h*0.72);const xx=i*(bw+gap);
+    x.fillStyle=i<3?'#FFB627':'#00E0DA';x.globalAlpha=.92;x.fillRect(xx,h-a-16,bw,a);
+    x.globalAlpha=1;x.fillStyle='#5d6b73';x.textAlign='center';x.fillText(BANDS[i][0],xx+bw/2,h-4);
+    x.fillStyle='#EAF6F4';x.fillText(v+'%',xx+bw/2,h-a-20);}}
+
+let phase=0,frame=0;
+function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function loop(){frame++;
+  if(PLAYING&&trk&&trk.duration){phase=trk.currentTime/trk.duration;
+    if(pfill)pfill.style.width=(phase*100)+'%';if(pcur)pcur.textContent=fmt(trk.currentTime);}
+  else if(frame%2===0){phase+=0.0045;if(phase>1)phase=0;}
+  if(frame%2===0){drawWave(phase);drawSpec();}
+  requestAnimationFrame(loop);}
+
+/* dust particles */
+function dust(){const c=document.getElementById('dust');if(!c)return;
+  const st=c.parentElement.getBoundingClientRect();const dpr=window.devicePixelRatio||1;
+  c.width=st.width*dpr;c.height=st.height*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  const cols=['#00E0DA','#FFB627','#ED1C24','#0066B3','#33F08A'];
+  const P=Array.from({length:46},()=>({x:Math.random()*st.width,y:Math.random()*st.height,r:Math.random()*1.6+.4,
+    c:cols[Math.floor(Math.random()*cols.length)],vy:(Math.random()*.18+.04),a:Math.random()*.5+.15}));
+  function paint(){x.clearRect(0,0,st.width,st.height);for(const p of P){p.y-=p.vy;if(p.y<-4){p.y=st.height+4;p.x=Math.random()*st.width;}
+    x.globalAlpha=p.a;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}x.globalAlpha=1;
+    if(!RM)requestAnimationFrame(paint);}
+  paint();
+}
+
+const trk=document.getElementById('trk'),playbtn=document.getElementById('playbtn'),
+  pfill=document.getElementById('pfill'),pcur=document.getElementById('pcur'),
+  pdur=document.getElementById('pdur'),pbar=document.getElementById('pbar'),anstat=document.getElementById('anstat');
+function initAudio(){if(ANA||!trk)return;try{const AC=new (window.AudioContext||window.webkitAudioContext)();
+  const src=AC.createMediaElementSource(trk);ANA=AC.createAnalyser();ANA.fftSize=1024;ANA.smoothingTimeConstant=0.8;
+  FREQ=new Uint8Array(ANA.frequencyBinCount);src.connect(ANA);ANA.connect(AC.destination);if(AC.state==='suspended')AC.resume();}catch(e){}}
+if(playbtn&&trk){
+  playbtn.addEventListener('click',()=>{initAudio();if(trk.paused)trk.play();else trk.pause();});
+  trk.addEventListener('play',()=>{PLAYING=true;playbtn.textContent='❚❚ PAUSE';if(anstat)anstat.textContent='● PLAYING · LIVE FFT';});
+  trk.addEventListener('pause',()=>{PLAYING=false;playbtn.textContent='▶ PLAY';if(anstat)anstat.textContent='● PAUSED';});
+  trk.addEventListener('ended',()=>{PLAYING=false;playbtn.textContent='▶ REPLAY';if(pfill)pfill.style.width='0%';phase=0;});
+  trk.addEventListener('loadedmetadata',()=>{if(pdur&&trk.duration)pdur.textContent=fmt(trk.duration);});
+  if(pbar)pbar.addEventListener('click',e=>{const r=pbar.getBoundingClientRect();if(trk.duration)trk.currentTime=((e.clientX-r.left)/r.width)*trk.duration;});
+}
+window.addEventListener('load',()=>{setup();dust();if(RM){drawWave(0);drawSpec();}else loop();});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{setup();dust();if(RM){drawWave(0);drawSpec();}},180);});
+</script>
+</body>
+</html>
