@@ -90,6 +90,8 @@ h1 .hl{color:var(--amber)}
 
 .field-stage{position:relative;margin-top:42px;border:1px solid var(--grid);border-radius:8px;background:radial-gradient(120% 140% at 60% 10%,#0a1018 0%,#05070a 70%);overflow:hidden}
 .field-stage svg{display:block;width:100%;height:auto;position:relative;z-index:2}
+.field-stage .field-live{display:block;width:100%;aspect-ratio:16/9;border:0;position:relative;z-index:2;background:#05070a;pointer-events:none}
+.field-stage .live-tag{position:absolute;top:12px;left:14px;z-index:5;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--green);background:rgba(5,7,10,.7);padding:4px 9px;border:1px solid rgba(51,240,138,.4);border-radius:4px}
 .dust{position:absolute;inset:0;z-index:1;width:100%;height:100%}
 .fc-corner{position:absolute;width:16px;height:16px;border:2px solid var(--cyan);opacity:.7;z-index:3}
 .fc-corner.tl{top:10px;left:10px;border-right:0;border-bottom:0}
@@ -240,7 +242,7 @@ footer .dis{max-width:70ch;color:var(--mute2);font-size:10px;line-height:1.7}
     <span class="pill warn">◆ FUN · PRESENTER TALKS · OPTIONAL ACCELERANT</span>
   </div>
   <div class="links">
-    <a class="linkbtn" href="https://frc.hayterwave.com" target="_blank" rel="noopener">▶ LIVE FIELD DEMO <span class="pl">[ DROP LINK ]</span></a>
+    <a class="linkbtn" href="https://frc.hayterwave.com/field" target="_blank" rel="noopener">▶ LIVE FIELD DEMO <span class="pl">[ DROP LINK ]</span></a>
     <a class="linkbtn video" href="https://youtu.be/_fgsurn0pW8" target="_blank" rel="noopener">▶ NEW MUSIC VIDEO <span class="pl">[ DROP LINK ]</span></a>
   </div>
 
@@ -249,7 +251,9 @@ footer .dis{max-width:70ch;color:var(--mute2);font-size:10px;line-height:1.7}
     <div class="scanline"></div>
     <span class="fc-corner tl"></span><span class="fc-corner tr"></span>
     <span class="fc-corner bl"></span><span class="fc-corner br"></span>
-    <svg viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Isometric tactical field with a target lock on the sound layer">
+    <span class="live-tag">● LIVE ENGINE</span>
+    <iframe class="field-live" src="https://frc.hayterwave.com/field" title="FRC COMMAND — live field engine" loading="eager" tabindex="-1" scrolling="no"></iframe>
+    <svg style="display:none" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Isometric tactical field with a target lock on the sound layer">
       <defs>
         <linearGradient id="blueT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d7fd6"/><stop offset="1" stop-color="#0b3f6e"/></linearGradient>
         <linearGradient id="redT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ed1c24"/><stop offset="1" stop-color="#7c0f14"/></linearGradient>
@@ -337,18 +341,6 @@ footer .dis{max-width:70ch;color:var(--mute2);font-size:10px;line-height:1.7}
     <div class="dcard"><div class="tag">THE SOUND</div><h3>I produce club-spec tech house</h3><p>Same hands made "In The Attic." Mastered to real club loudness. Built on your notes. Notes in, finished masters out.</p></div>
     <div class="dcard"><div class="tag">SHIPPING</div><h3>Products, not talk</h3><p>Launching a VST instrument with an upcoming Amsterdam grooves pack. I live in your world. Not learning it on your dime.</p></div>
     <div class="dcard"><div class="tag">THE BRAND</div><h3>A full identity exists</h3><p>Locked palette, voice, HUD, brandbook at frc.hayterwave.com. Your sound drops into a designed system. Not a blank page.</p></div>
-  </div>
-</div></section>
-
-<section><div class="wrap reveal">
-  <div class="sec-id"><span class="n">03B</span> // EXHIBIT · THE ENGINE IS LIVE</div>
-  <h2>Not a mockup. A running build.<br>Touch it yourself.</h2>
-  <p class="lead">The iso field up top isn't a graphic — it's this. The actual Hayterwave FRC COMMAND render engine, live in your browser right now: telestration, target-lock, alliance scoring. First 3D build, already shipped.</p>
-  <div class="ytframe">
-    <iframe src="https://frc.hayterwave.com/field" title="FRC COMMAND — live field engine" loading="lazy"></iframe>
-  </div>
-  <div class="links" style="margin-top:18px">
-    <a class="linkbtn" href="https://frc.hayterwave.com/field" target="_blank" rel="noopener">▶ OPEN FULL ENGINE <span class="pl">[ frc.hayterwave.com/field ]</span></a>
   </div>
 </div></section>
 
@@ -479,7 +471,7 @@ footer .dis{max-width:70ch;color:var(--mute2);font-size:10px;line-height:1.7}
     <p class="lead" style="margin:14px auto 0;text-align:center">This gets built either way. The one decision on the table is whether the sound of it is yours. Send a couple WAVs that fit the vibe and I drop them straight into the next build. Or reply and we talk terms.</p>
     <div class="acquire">● CLAIM THE SOUND FORCE <span class="rt">→ SEND WAVS / REPLY</span></div>
     <div class="links">
-      <a class="linkbtn" href="https://frc.hayterwave.com" target="_blank" rel="noopener">▶ LIVE FIELD DEMO <span class="pl">[ DROP LINK ]</span></a>
+      <a class="linkbtn" href="https://frc.hayterwave.com/field" target="_blank" rel="noopener">▶ LIVE FIELD DEMO <span class="pl">[ DROP LINK ]</span></a>
       <a class="linkbtn video" href="https://youtu.be/_fgsurn0pW8" target="_blank" rel="noopener">▶ NEW MUSIC VIDEO <span class="pl">[ DROP LINK ]</span></a>
     </div>
     <div class="ways">CHANNELS · <b>cashewmusicofficial@gmail.com</b> · the thread · the DM</div>
